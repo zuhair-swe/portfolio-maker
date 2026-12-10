@@ -1,0 +1,256 @@
+/* Portfolio Maker styles.
+   The maker app itself uses a simple dark layout.
+   The portfolio preview has its own two themes (dark navy/teal, light). */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+a { color: #2dd4bf; }
+
+.app { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+.topbar h1 { margin: 0 0 4px; }
+.topbar p { color: #94a3b8; margin: 0 0 16px; }
+
+/* Toolbar with theme, save, export buttons */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.theme-switch { display: flex; gap: 6px; align-items: center; margin-right: 8px; }
+.theme-switch span { color: #94a3b8; }
+
+.message { color: #2dd4bf; margin: 4px 0 12px; }
+
+/* Step tabs */
+.step-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+/* Two columns: form on the left, preview on the right */
+.layout { display: flex; gap: 20px; align-items: flex-start; }
+.form-panel { flex: 1; min-width: 0; }
+.preview-panel { flex: 1; min-width: 0; }
+
+@media (max-width: 800px) {
+  .layout { flex-direction: column; }
+}
+
+/* Buttons */
+.btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:hover { background: #334155; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.primary { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+.btn.primary:hover { background: #0f766e; }
+.btn.danger { background: #7f1d1d; border-color: #991b1b; }
+.btn.active { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+
+/* Form */
+.step h2 { margin-top: 0; }
+
+.field { display: block; margin-bottom: 12px; }
+.field span { display: block; margin-bottom: 4px; color: #94a3b8; font-size: 14px; }
+
+.field input,
+.field textarea,
+.field select,
+.card-row input,
+.card-row select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.hint { color: #94a3b8; font-size: 14px; }
+
+.card-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-row input { flex: 2; }
+.card-row select { flex: 1; }
+
+.card-block {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card-block .field input,
+.card-block .field textarea { background: #0f172a; }
+
+.step-nav { display: flex; justify-content: space-between; margin-top: 16px; }
+
+/* Preview panel */
+.preview-title { margin: 0 0 12px; }
+.muted { color: #94a3b8; }
+
+/* The portfolio preview itself */
+.portfolio {
+  border-radius: 12px;
+  padding: 28px;
+  border: 1px solid #334155;
+}
+
+.portfolio.preview-dark { background: #0f172a; color: #e2e8f0; }
+.portfolio.preview-light { background: #f8fafc; color: #1e293b; }
+.portfolio.preview-light .muted { color: #64748b; }
+.portfolio.preview-light a { color: #0d9488; }
+
+/* Extra themes — each theme is just a class on the same preview box.
+   The class changes the colours below; the layout never changes. */
+.portfolio.preview-green { background: #0b1f14; color: #dcfce7; }
+.portfolio.preview-green .muted { color: #86efac; }
+.portfolio.preview-green h2 { color: #22c55e; border-color: #22c55e; }
+.portfolio.preview-green .tag { background: #16a34a; }
+.portfolio.preview-green .link-chip { border-color: #22c55e; color: #22c55e; }
+.portfolio.preview-green .link-chip:hover { background: #16a34a; color: #ffffff; }
+.portfolio.preview-green .project-card { background: #14532d; border-color: #166534; color: #dcfce7; }
+.portfolio.preview-green .project-card:hover { border-color: #22c55e; }
+.portfolio.preview-green .card-hint { color: #22c55e; }
+.portfolio.preview-green .photo { border-color: #22c55e; }
+
+.portfolio.preview-purple { background: #17123a; color: #ede9fe; }
+.portfolio.preview-purple .muted { color: #c4b5fd; }
+.portfolio.preview-purple h2 { color: #a78bfa; border-color: #a78bfa; }
+.portfolio.preview-purple .tag { background: #7c3aed; }
+.portfolio.preview-purple .link-chip { border-color: #a78bfa; color: #a78bfa; }
+.portfolio.preview-purple .link-chip:hover { background: #7c3aed; color: #ffffff; }
+.portfolio.preview-purple .project-card { background: #2e2766; border-color: #4c3a9e; color: #ede9fe; }
+.portfolio.preview-purple .project-card:hover { border-color: #a78bfa; }
+.portfolio.preview-purple .card-hint { color: #a78bfa; }
+.portfolio.preview-purple .photo { border-color: #a78bfa; }
+
+.portfolio.preview-orange { background: #221007; color: #ffedd5; }
+.portfolio.preview-orange .muted { color: #fdba74; }
+.portfolio.preview-orange h2 { color: #fb923c; border-color: #fb923c; }
+.portfolio.preview-orange .tag { background: #ea580c; }
+.portfolio.preview-orange .link-chip { border-color: #fb923c; color: #fb923c; }
+.portfolio.preview-orange .link-chip:hover { background: #ea580c; color: #ffffff; }
+.portfolio.preview-orange .project-card { background: #431407; border-color: #7c2d12; color: #ffedd5; }
+.portfolio.preview-orange .project-card:hover { border-color: #fb923c; }
+.portfolio.preview-orange .card-hint { color: #fb923c; }
+.portfolio.preview-orange .photo { border-color: #fb923c; }
+
+.portfolio h2 {
+  color: #2dd4bf;
+  border-bottom: 2px solid #2dd4bf;
+  padding-bottom: 6px;
+}
+
+.portfolio section { margin-bottom: 32px; }
+
+.hero { text-align: center; padding: 20px 0; position: relative; overflow: hidden; border-radius: 12px 12px 0 0; }
+.hero h1 { margin: 12px 0 4px; position: relative; }
+.hero-title { margin: 4px 0; font-size: 18px; position: relative; }
+.hero-location { color: #94a3b8; margin: 4px 0; position: relative; }
+.portfolio.preview-light .hero-location { color: #64748b; }
+
+/* Banner image behind the hero — wide picture across the top */
+.hero-banner {
+  height: 180px;
+  margin: -20px -28px 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Big profile photo — pulled up to overlap the banner when one exists */
+.photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #2dd4bf;
+  position: relative;
+  background: #1e293b;
+}
+.photo-on-banner { margin-top: -80px; }
+
+/* Link chips — one button per platform, in the hero and Contact */
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; position: relative; }
+.link-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.link-chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #2dd4bf;
+  color: #2dd4bf;
+  text-decoration: none;
+  font-size: 14px;
+}
+.link-chip:hover { background: #0d9488; color: #ffffff; }
+.portfolio.preview-light .link-chip { border-color: #0d9488; color: #0d9488; }
+.portfolio.preview-light .link-chip:hover { background: #0d9488; color: #ffffff; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.tag {
+  background: #0d9488;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.project-grid { display: grid; gap: 12px; }
+
+.project-card {
+  text-align: left;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.portfolio.preview-light .project-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.project-card:hover { border-color: #2dd4bf; }
+.project-card h3 { margin: 0 0 8px; }
+.card-hint { color: #2dd4bf; font-size: 14px; }
+
+.entry { margin-bottom: 20px; }
+.entry h3 { margin: 0 0 4px; }
+
+.detail-links { display: flex; gap: 16px; margin-top: 16px; }
+
+.footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #334155;
+}
